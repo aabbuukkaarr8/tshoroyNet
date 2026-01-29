@@ -19,3 +19,8 @@ type ResponseUser struct {
 	ID       uuid.UUID `json:"id"`
 	Username string    `json:"username"`
 }
+
+type LoginRequest struct {
+	Email    string `json:"email" validate:"required,email"`
+	Password string `json:"password" validate:"required"`
+}

@@ -46,6 +46,7 @@ func (s *APIServer) configLogger() error {
 
 func (s *APIServer) ConfigureRouter(userHandler *user.Handler) {
 	s.router.POST("/api/user/register", userHandler.Register)
+	s.router.POST("/api/user/login", userHandler.Login)
 }
 
 func (s *APIServer) GetRouter() *gin.Engine {

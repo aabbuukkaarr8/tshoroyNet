@@ -34,6 +34,11 @@ func (h *Handler) Register(c *gin.Context) {
 				Code:    "EMAIL_EXISTS",
 				Message: err.Error(),
 			})
+		default:
+			api.SendError(c, http.StatusBadRequest, api.Error{
+				Code:    "SERVER_ERROR",
+				Message: err.Error(),
+			})
 		}
 
 	}

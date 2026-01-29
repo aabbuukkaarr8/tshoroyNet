@@ -6,7 +6,7 @@ import (
 	"github.com/aabbuukkaarr8/tshoroyNet/internal/apiserver"
 	userHandler "github.com/aabbuukkaarr8/tshoroyNet/internal/handler/user"
 	userRepo "github.com/aabbuukkaarr8/tshoroyNet/internal/repository/user"
-	userSrv "github.com/aabbuukkaarr8/tshoroyNet/internal/service"
+	userSrv "github.com/aabbuukkaarr8/tshoroyNet/internal/service/user"
 	"github.com/aabbuukkaarr8/tshoroyNet/internal/store"
 	"log"
 	"os"
