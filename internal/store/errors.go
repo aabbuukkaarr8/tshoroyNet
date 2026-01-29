@@ -33,5 +33,3 @@ func DBErrToErr(err error) (res error, ok bool) {
 		return nil, false
 	}
 }
-
-

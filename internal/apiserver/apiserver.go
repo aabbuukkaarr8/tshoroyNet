@@ -1,7 +1,6 @@
 package apiserver
 
 import (
-	"github.com/aabbuukkaarr8/tshoroyNet/internal/middleware"
 	"net/http"
 
 	"github.com/aabbuukkaarr8/tshoroyNet/internal/handler/user"
@@ -46,7 +45,6 @@ func (s *APIServer) configLogger() error {
 }
 
 func (s *APIServer) ConfigureRouter(userHandler *user.Handler) {
-	s.router.Use(middleware.ErrorHandler())
 	s.router.POST("/api/user/register", userHandler.Register)
 }
 

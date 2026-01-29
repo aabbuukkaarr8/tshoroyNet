@@ -1,13 +1,15 @@
 package user
 
 import (
+	"errors"
+	"github.com/aabbuukkaarr8/tshoroyNet/internal/api"
+	"github.com/aabbuukkaarr8/tshoroyNet/internal/store"
+	"github.com/sirupsen/logrus"
 	"net/http"
 
 	userdto "github.com/aabbuukkaarr8/tshoroyNet/internal/handler/user/dto"
-	"github.com/aabbuukkaarr8/tshoroyNet/internal/middleware"
 	"github.com/aabbuukkaarr8/tshoroyNet/pkg/validator"
 	"github.com/gin-gonic/gin"
-	"github.com/sirupsen/logrus"
 )
 
 func (h *Handler) Register(c *gin.Context) {
@@ -16,15 +18,24 @@ func (h *Handler) Register(c *gin.Context) {
 
 	err := validator.BindJSON(&req, c.Request)
 	if err != nil {
-		c.Error(middleware.ErrInvalidInput)
+		api.SendError(c, http.StatusUnprocessableEntity, api.Error{
+			Code:    "VALIDATION_ERROR",
+			Message: err.Error(),
+		})
 		return
 	}
 	reqSrv := req.ToSrv()
 	srvUser, err := h.service.Register(c.Request.Context(), reqSrv)
 	if err != nil {
-		logrus.WithError(err).Error("[Register] Service error")
-		c.Error(err)
-		return
+		switch {
+		case errors.Is(err, store.ErrDuplicateKey):
+			logrus.WithError(err).Error("[Register] Service error")
+			api.SendError(c, http.StatusConflict, api.Error{
+				Code:    "EMAIL_EXISTS",
+				Message: err.Error(),
+			})
+		}
+
 	}
 	res.FillFromService(srvUser)
 	c.JSON(http.StatusCreated, res)
