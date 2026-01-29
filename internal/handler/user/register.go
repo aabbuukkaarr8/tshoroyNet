@@ -18,9 +18,10 @@ func (h *Handler) Register(c *gin.Context) {
 
 	err := validator.BindJSON(&req, c.Request)
 	if err != nil {
+		logrus.WithError(err).Errorf("[Register] Validator Error")
 		api.SendError(c, http.StatusUnprocessableEntity, api.Error{
 			Code:    "VALIDATION_ERROR",
-			Message: err.Error(),
+			Message: "ошибка валидации, введите верные данные",
 		})
 		return
 	}
@@ -32,11 +33,18 @@ func (h *Handler) Register(c *gin.Context) {
 			logrus.WithError(err).Error("[Register] Service error")
 			api.SendError(c, http.StatusConflict, api.Error{
 				Code:    "EMAIL_EXISTS",
+				Message: "такой email уже зарегистрирован",
+			})
+
+		default:
+			logrus.WithError(err).Error("[Register] Service error")
+			api.SendError(c, http.StatusBadRequest, api.Error{
+				Code:    "SERVER_ERROR",
 				Message: err.Error(),
 			})
 		}
 
 	}
 	res.FillFromService(srvUser)
-	c.JSON(http.StatusCreated, res)
+	api.SendCreated(c, &res)
 }
